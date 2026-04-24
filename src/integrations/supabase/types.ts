@@ -14,7 +14,110 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      checks: {
+        Row: {
+          checked: boolean
+          created_at: string
+          date_key: string
+          goal_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          checked?: boolean
+          created_at?: string
+          date_key: string
+          goal_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          checked?: boolean
+          created_at?: string
+          date_key?: string
+          goal_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checks_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goals: {
+        Row: {
+          category: string
+          color: string
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          color: string
+          created_at?: string
+          id?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          color?: string
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notes: {
+        Row: {
+          date_key: string
+          id: string
+          note_text: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          date_key: string
+          id?: string
+          note_text?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          date_key?: string
+          id?: string
+          note_text?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
