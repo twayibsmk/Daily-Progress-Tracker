@@ -92,7 +92,7 @@ export function useTrackerData(year: number) {
         .from("checks")
         .upsert(
           { user_id: user.id, goal_id: goalId, date_key: dk, checked: true },
-          { onConflict: "goal_id,date_key" }
+          { onConflict: "goal_id,date_key" },
         );
     }
   };
@@ -108,7 +108,7 @@ export function useTrackerData(year: number) {
       .from("notes")
       .upsert(
         { user_id: user.id, date_key: dk, note_text: text },
-        { onConflict: "user_id,date_key" }
+        { onConflict: "user_id,date_key" },
       );
   };
 

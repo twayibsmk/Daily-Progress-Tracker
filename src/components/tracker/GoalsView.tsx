@@ -81,10 +81,7 @@ export function GoalsView({ goals, onAdd, onDelete }: Props) {
               className="flex items-center justify-between rounded-md border bg-card px-4 py-3"
             >
               <div className="flex items-center gap-3">
-                <span
-                  className="h-3 w-3 rounded-full"
-                  style={{ backgroundColor: g.color }}
-                />
+                <span className="h-3 w-3 rounded-full" style={{ backgroundColor: g.color }} />
                 <span className="font-medium text-sm">{g.name}</span>
                 <span className="text-xs text-muted-foreground px-2 py-0.5 rounded-full bg-muted">
                   {g.category}

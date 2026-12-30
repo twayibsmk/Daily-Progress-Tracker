@@ -10,13 +10,7 @@ export const GOAL_COLORS = [
   "#64748b", // slate
 ];
 
-export const CATEGORIES = [
-  "Health",
-  "Learning",
-  "Work",
-  "Personal",
-  "Finance",
-] as const;
+export const CATEGORIES = ["Health", "Learning", "Work", "Personal", "Finance"] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 

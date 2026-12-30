@@ -33,7 +33,7 @@ function AuthPage() {
     <div className="min-h-screen flex items-center justify-center px-4 bg-background">
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center">
-          <h1 className="text-2xl font-semibold tracking-tight">Goal Tracker</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Daily Progress Tracker</h1>
           <p className="text-sm text-muted-foreground mt-1">
             {mode === "signin" ? "Sign in to your account" : "Create your account"}
           </p>

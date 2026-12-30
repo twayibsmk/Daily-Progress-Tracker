@@ -26,7 +26,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yearly Goal Tracker" },
+      { title: "Daily Progress Tracker" },
       { name: "description", content: "Track your goals across year, month, week and day." },
     ],
     links: [

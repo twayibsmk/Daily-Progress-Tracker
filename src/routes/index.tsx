@@ -51,7 +51,7 @@ function Index() {
     <div className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
         <header className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold tracking-tight">Goal Tracker</h1>
+          <h1 className="text-xl font-semibold tracking-tight">Daily Progress Tracker</h1>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1 border rounded-md">
               <button

@@ -2,8 +2,18 @@ import { dateKey, daysInMonth } from "@/lib/constants";
 import type { Goal } from "@/hooks/useTrackerData";
 
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 interface Props {
@@ -58,8 +68,8 @@ export function YearView({ year, goals, checks, onPickDay }: Props) {
                       state === "full"
                         ? "var(--success)"
                         : state === "partial"
-                        ? "var(--warning)"
-                        : "var(--neutral-dot)",
+                          ? "var(--warning)"
+                          : "var(--neutral-dot)",
                   }}
                   title={`${name} ${d}`}
                 />
