@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { dateKey, daysInYear, dayOfYear } from "@/lib/constants";
+import { dateKey, daysInYear, dayOfYear, currentStreak } from "@/lib/constants";
 import type { Goal } from "@/hooks/useTrackerData";
 
 interface Props {
@@ -15,28 +15,17 @@ export function StatsBar({ goals, checks, year }: Props) {
 
   const { streak, completion } = useMemo(() => {
     if (goals.length === 0) return { streak: 0, completion: 0 };
-    // Streak: consecutive days back from today (or yesterday if today empty)
-    let s = 0;
-    const d = new Date();
-    d.setHours(0, 0, 0, 0);
-    while (true) {
-      const k = dateKey(d);
-      const done = checks.get(k)?.size ?? 0;
-      if (done === goals.length) {
-        s++;
-        d.setDate(d.getDate() - 1);
-      } else break;
-    }
     // Completion: percentage across logged days
     let total = 0;
     let logged = 0;
-    for (const set of checks.values()) {
+    for (const [key, set] of checks) {
+      if (!key.startsWith(`${year}-`)) continue;
       total += goals.length;
       logged += set.size;
     }
     const pct = total === 0 ? 0 : Math.round((logged / total) * 100);
-    return { streak: s, completion: pct };
-  }, [goals, checks]);
+    return { streak: currentStreak(checks, goals.length), completion: pct };
+  }, [goals, checks, year]);
 
   const isCurrentYear = today.getFullYear() === year;
   const totalDays = daysInYear(year);

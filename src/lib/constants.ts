@@ -39,6 +39,23 @@ export function addDays(d: Date, n: number): Date {
   return x;
 }
 
+// Consecutive fully-completed days ending today. An unfinished today doesn't break the streak.
+export function currentStreak(
+  checks: Map<string, Set<string>>,
+  goalCount: number,
+  today = new Date(),
+): number {
+  if (goalCount === 0) return 0;
+  const isComplete = (d: Date) => (checks.get(dateKey(d))?.size ?? 0) >= goalCount;
+  let day = isComplete(today) ? today : addDays(today, -1);
+  let streak = 0;
+  while (isComplete(day)) {
+    streak++;
+    day = addDays(day, -1);
+  }
+  return streak;
+}
+
 export function daysInMonth(year: number, month: number): number {
   return new Date(year, month + 1, 0).getDate();
 }

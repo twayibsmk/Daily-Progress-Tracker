@@ -16,7 +16,19 @@ export interface Check {
   checked: boolean;
 }
 
-export function useTrackerData(year: number) {
+// Supabase caps how many rows one request returns, so read in pages.
+async function fetchAllRows<T>(
+  page: (from: number, to: number) => PromiseLike<{ data: T[] | null }>,
+) {
+  const rows: T[] = [];
+  for (;;) {
+    const { data } = await page(rows.length, rows.length + 999);
+    if (!data?.length) return rows;
+    rows.push(...data);
+  }
+}
+
+export function useTrackerData() {
   const { user } = useAuth();
   const [goals, setGoals] = useState<Goal[]>([]);
   const [checks, setChecks] = useState<Map<string, Set<string>>>(new Map()); // dateKey -> set of goal_ids
@@ -26,26 +38,30 @@ export function useTrackerData(year: number) {
   const refresh = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    const yearStart = `${year}-01-01`;
-    const yearEnd = `${year}-12-31`;
+    // Load the full history: streaks and week/day views can cross into other years.
     const [g, c, n] = await Promise.all([
       supabase.from("goals").select("*").eq("user_id", user.id).order("created_at"),
-      supabase
-        .from("checks")
-        .select("goal_id, date_key, checked")
-        .eq("user_id", user.id)
-        .gte("date_key", yearStart)
-        .lte("date_key", yearEnd),
-      supabase
-        .from("notes")
-        .select("date_key, note_text")
-        .eq("user_id", user.id)
-        .gte("date_key", yearStart)
-        .lte("date_key", yearEnd),
+      fetchAllRows((from, to) =>
+        supabase
+          .from("checks")
+          .select("goal_id, date_key, checked")
+          .eq("user_id", user.id)
+          .order("date_key")
+          .order("goal_id")
+          .range(from, to),
+      ),
+      fetchAllRows((from, to) =>
+        supabase
+          .from("notes")
+          .select("date_key, note_text")
+          .eq("user_id", user.id)
+          .order("date_key")
+          .range(from, to),
+      ),
     ]);
     setGoals((g.data as Goal[]) ?? []);
     const cmap = new Map<string, Set<string>>();
-    for (const row of c.data ?? []) {
+    for (const row of c) {
       if (!row.checked) continue;
       const set = cmap.get(row.date_key) ?? new Set<string>();
       set.add(row.goal_id);
@@ -53,10 +69,10 @@ export function useTrackerData(year: number) {
     }
     setChecks(cmap);
     const nmap = new Map<string, string>();
-    for (const row of n.data ?? []) nmap.set(row.date_key, row.note_text);
+    for (const row of n) nmap.set(row.date_key, row.note_text);
     setNotes(nmap);
     setLoading(false);
-  }, [user, year]);
+  }, [user]);
 
   useEffect(() => {
     refresh();

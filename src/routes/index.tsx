@@ -30,7 +30,7 @@ function Index() {
     if (!loading && !user) navigate({ to: "/auth" });
   }, [user, loading, navigate]);
 
-  const data = useTrackerData(year);
+  const data = useTrackerData();
 
   if (loading || !user) {
     return (
